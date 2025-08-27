@@ -34,7 +34,7 @@ Putting all this together we can write a simple hello world:
 ```odin
 package main
 
-import t "../TermCL"
+import t "TermCL"
 
 main :: proc() {
 	s := t.init_screen()
@@ -60,12 +60,45 @@ You can easily change the color and text styles with the `set_color_style` and `
 The `set_color_style` receives a `Any_Color` argument, this argument is a union that allows you to use any color format. 
 - `Color_8`: Is the 8 color palette supported by terminals
 - `Color_RGB`: Is any RGB color
+
 ### Text styles
-A text style is bold, italic, underline, etc. This is a bit_set, so you can create one with a combination of all of these.
+A text style is bold, italic, underline, etc. This is a `bit_set`, so you can create one with a combination of all of these.
 For example you can do this: 
 ```odin
 set_text_style(&s, {.Bold, .Italic, .Underline})
 ```
 For more information on bitsets you can check the [here](https://odin-lang.org/docs/overview/#bit-sets).
+
+## Windows
+A window is a self-contained region in the terminal. This prevents you from drawing outside of the window area. 
+Windows are a nice way of creating widgets and maintaining a bunch of separate areas without overriding each other. 
+
+A window can be created with `init_window`, when creating it you specify where in the screen it's going to be located and it's length and height. Then you can pass it around to the termcl functions just like you do with `Screen`. They don't share a drawing buffer with screen, so make sure that you blit them as well. Once you're done with the window you should clean it up with `destroy_window`.
+
+Example of drawing a red rectangle by using a window:
+```odin
+package main
+
+import t "TermCL"
+
+main :: proc() {
+	s := t.init_screen()
+	defer t.destroy_screen(&s)
+	t.set_term_mode(&s, .Cbreak)
+
+	w := t.init_window(10, 10, 4, 15)
+	defer t.destroy_window(&w)
+
+	t.clear(&s, .Everything)
+	t.blit(&s)
+
+	t.set_color_style(&w, .Red, .Red)
+	t.clear(&w, .Everything)
+	t.blit(&w)
+
+	t.read_blocking(&s)
+}
+```
+
 
 
