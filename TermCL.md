@@ -100,5 +100,11 @@ main :: proc() {
 }
 ```
 
+# Advanced
+## Working with cursor coordinates
+TODO: talk about `window_coord_from_global` and `global_coord_from_window`
+
+## Using cell buffers
+Talk about using cells buffers to create alternative blit functions
 
 
