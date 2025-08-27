@@ -102,9 +102,19 @@ main :: proc() {
 
 # Advanced
 ## Working with cursor coordinates
-TODO: talk about `window_coord_from_global` and `global_coord_from_window`
+If for some reason you need to work with cursor coodinates like modifying the window offsets or checking if windows overlap, you'll have to convert between window and global coordinates. Windows only store coordinates for their own buffer and not for the terminal itself. 
+
+- You can convert a window coordinate to a global with the `global_coord_from_window`.
+- To convert from global to a window you can use `window_coord_from_global`. 
+
+### Checking if windows overlap
+Because `window_coord_from_global` returns a `in_window` value, you can try to convert any global coordinate to a window. The second return value will only be true if a coordinate is inside of the window. Which means they overlap.
 
 ## Using cell buffers
-Talk about using cells buffers to create alternative blit functions
+A cell buffer is the internal representation of the terminal used by every termcl window. They contain cells which store every information about them, there's a few `cellbuf_*` functions that work with it, you should avoid directly accessing it, use these functions.
+
+The library uses it in a way that's intuitive for terminals, but nothing stops you from just drawing directly to it.
+
+Also since a cell buffer contains everything that will be displayed by the window and escape sequences are only generated on the `blit` function, you can actually just sidestep the terminal completely and generate your own backend, you could render this cell buffer in whatever way you want, you can add support for another escape code standard, or create a GUI with it, the sky is the limit.
 
 
