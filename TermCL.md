@@ -4,17 +4,21 @@ TermCL is a library meant for TUIs (terminal user interfaces). TermCL targets mo
 We recommend using the tagged releases instead of following the main branch, this is because the main branch might break from time to time.
 You can vendor the library in your own projects in however way you please.
 
-We follow the latest Odin releases. If you try to use Odin and it doesn't work, see if your version is up to date.
+We follow the latest Odin tagged releases. If you try to use Odin and it doesn't work, see if your version is up to date.
 
 ## Hello World
-To get started you need to initialize the terminal screen, the initialization retrieves terminal info so that the terminal state is restored after you're done with it. This ensures that the terminal isn't left in a "dirty" state.
+To get started you need to choose your backend and initialize the terminal screen. For this tutorial I'm going to be using the terminal backend, which uses terminal escape codes to draw in the terminal.
 
 ```odin
+import "termcl"
+import "termcl/term" // this is the terminal backend
+
+term.set_backend() // you need to set the backend so that the library works properly
 s := init_screen() // saves terminal state
 defer destroy_screen(&s) // restores terminal state
 ```
 
-Once you're done initialized you need to choose what mode you want to use. These are "standard" modes in terminals.
+Once you've initialized everything, you need to choose what mode you want to use. These are "standard" modes in terminals.
 - Raw mode: disables terminal preprocessing of inputs allows you to fully handle user input
 - Cooked or Cbreak mode: partially disables preprocessing but still allows signals to be handled by the terminal, this lets users use `ctrl + c` and other standard shorts to kill, cancel and stop processes.
 
