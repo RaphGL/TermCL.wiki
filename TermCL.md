@@ -13,8 +13,7 @@ To get started you need to choose your backend and initialize the terminal scree
 import "termcl"
 import "termcl/term" // this is the terminal backend
 
-term.set_backend() // you need to set the backend so that the library works properly
-s := init_screen() // saves terminal state
+s := init_screen(term.VTABLE) // saves terminal state
 defer destroy_screen(&s) // restores terminal state
 ```
 
@@ -38,10 +37,11 @@ Putting all this together we can write a simple hello world:
 ```odin
 package main
 
-import t "TermCL"
+import t "termcl"
+import tb "termcl/term"
 
 main :: proc() {
-	s := t.init_screen()
+	s := t.init_screen(tb.VTABLE)
 	defer t.destroy_screen(&s)
 	t.set_term_mode(&s, .Cbreak)
 
@@ -83,10 +83,11 @@ Example of drawing a red rectangle by using a window:
 ```odin
 package main
 
-import t "TermCL"
+import t "termcl"
+import "termcl/term"
 
 main :: proc() {
-	s := t.init_screen()
+	s := t.init_screen(term.VTABLE)
 	defer t.destroy_screen(&s)
 	t.set_term_mode(&s, .Cbreak)
 
